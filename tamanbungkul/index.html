@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Taman Bungkul Surabaya Websites </title>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+  /* ===========================
+     Variables & Reset
+     =========================== */
+  :root{
+    --accent: #00796b;
+    --accent-2: #00bfa5;
+    --cta: #ff7043;
+    --muted: #6b7280;
+    --glass: rgba(255,255,255,0.72);
+    --card: #ffffff;
+    --bg-soft: linear-gradient(135deg,#ffffff,#f1fbff);
+    --max-width: 1200px;
+    --radius: 14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    color:#1f2937; -webkit-font-smoothing:antialiased;
+    background: var(--bg-soft);
+    line-height:1.45; overflow-x:hidden;
+  }
+
+  /* ===========================
+     NAVBAR (fixed)
+     =========================== */
+  .nav{
+    position:fixed;left:0;right:0;top:12px;margin:0 auto;
+    max-width:var(--max-width);padding:10px 18px;border-radius:12px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.78), rgba(255,255,255,0.65));
+    box-shadow: 0 6px 20px rgba(16,24,40,0.06);
+    z-index:1200;backdrop-filter: blur(6px);
+  }
+  .brand{display:flex;gap:12px;align-items:center}
+  .logo {
+    height:44px;width:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:16px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.12)
+  }
+  .brand .title{font-weight:800;color:#064e47}
+  .nav .links{display:flex;gap:14px;align-items:center}
+  .nav .links a{
+    color:#064e47;text-decoration:none;font-weight:600;padding:8px 10px;border-radius:8px;transition:all .18s;
+  }
+  .nav .links a:hover{background: rgba(0,0,0,0.04);transform:translateY(-3px)}
+  .nav .actions{display:flex;gap:10px}
+  .btn{
+    background:var(--cta);color:white;padding:9px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:700;
+    box-shadow:0 8px 22px rgba(255,112,66,0.12);transition:transform .18s;
+  }
+  .btn:hover{transform:translateY(-4px)}
+  .btn.secondary{background:transparent;border:1px solid rgba(0,0,0,0.06);color:var(--accent)}
+  .pulse{animation:pulseBtn 1.9s infinite}
+  @keyframes pulseBtn{0%{transform:scale(1)}50%{transform:scale(1.04)}100%{transform:scale(1)}}
+
+  /* ===========================
+     MAIN LAYOUT
+     =========================== */
+  main{max-width:var(--max-width);margin:36px auto;padding:0 18px}
+  section{padding:56px 0; margin-bottom:18px}
+  .section-title{display:flex;gap:12px;align-items:center;margin-bottom:18px}
+  .section-title h2{color:var(--accent);font-size:1.55rem;font-weight:800}
+  .section-title p{color:var(--muted);font-weight:600}
+
+  /* ===========================
+     HERO (video background) with layered card
+     =========================== */
+  .hero{
+    position:relative;height:82vh;min-height:520px;border-radius:var(--radius);overflow:hidden;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 30px 80px rgba(7,22,40,0.12);
+    margin-bottom:18px;
+  }
+  .hero video{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(0.6);
+  }
+  /* hero overlay gradient to create different layer feel */
+  .hero::after{
+    content:"";position:absolute;inset:0;background:
+    linear-gradient(180deg, rgba(0,108,88,0.18) 0%, rgba(0,0,0,0.25) 60%, rgba(255,255,255,0) 100%);
+    mix-blend-mode:multiply;
+  }
+  .hero .content{
+    position:relative;z-index:6;color:white;text-align:center;padding:24px;max-width:980px;
+  }
+  .hero h1{font-size:clamp(28px,4vw,48px);font-weight:900;line-height:1.02;margin-bottom:12px;text-shadow:0 14px 40px rgba(0,0,0,0.52)}
+  .hero p{color:rgba(255,255,255,0.95);font-size:1.05rem;margin-bottom:18px}
+  .cta-row{display:flex;gap:12px;justify-content:center}
+
+  /* small info card under hero (layered different background) */
+  .hero-card {
+    position:relative;margin:-48px auto 24px;width:calc(100% - 36px);max-width:980px;background:linear-gradient(180deg, rgba(255,255,255,0.95), rgba(245,255,250,0.9));
+    border-radius:12px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 10px 30px rgba(6,45,37,0.06);
+    z-index:50;
+  }
+  .hero-card p{color:var(--muted)}
+
+  /* ===========================
+     ABOUT section (different subtle BG)
+     =========================== */
+  #about{background: linear-gradient(180deg,#fbfffb, #f3fcff);border-radius:12px;padding:48px}
+  #about .wrap{max-width:980px;margin:0 auto;color:#25313a}
+
+  /* ===========================
+     SPOTS / BENEFIT grid
+     =========================== */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+  .card{
+    background:linear-gradient(180deg,#fff,#fcfffe);border-radius:12px;padding:18px;box-shadow:0 10px 30px rgba(3,12,18,0.04);
+    transition:transform .22s, box-shadow .22s;
+  }
+  .card:hover{transform:translateY(-8px);box-shadow:0 20px 60px rgba(3,12,18,0.08)}
+  .card .icon{height:56px;width:56px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:white;font-size:20px;margin-bottom:10px}
+  .card h3{font-size:1.05rem;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:.95rem}
+
+  /* ===========================
+     GALLERY (framed photos with captions)
+     manual-control (no auto)
+     =========================== */
+  .gallery {display:flex;flex-direction:column;align-items:center;gap:12px}
+  .frame {
+    width:100%; max-width:980px; border-radius:14px; overflow:hidden; background:linear-gradient(180deg,#fff,#fbfbfb);
+    padding:12px; display:flex; gap:12px; align-items:center; justify-content:center; box-shadow:0 10px 40px rgba(6,20,26,0.06);
+  }
+  .frame .slides{display:flex;transition:transform .5s ease}
+  .frame .slides img{width:100%;height:460px;object-fit:cover;border-radius:10px;box-shadow:0 10px 30px rgba(3,10,18,0.06)}
+  .caption{margin-top:8px;font-size:.95rem;color:var(--muted);text-align:center}
+  .nav-dots{display:flex;gap:8px;justify-content:center;margin-top:10px}
+  .nav-dots button{width:12px;height:12px;border-radius:50%;border:none;background:#d1d5db;cursor:pointer}
+  .nav-dots button.active{background:var(--accent)}
+
+  /* lightbox modal for photos */
+  .lightbox{
+    position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.6);z-index:2000;
+  }
+  .lightbox img{max-width:92%;max-height:84%;border-radius:8px;box-shadow:0 30px 80px rgba(0,0,0,0.5)}
+
+  /* ===========================
+     REVIEWS — manual slider with 6 reviewers
+     =========================== */
+  .reviews {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.review-window {
+  overflow: hidden;
+  width: 100%;
+  max-width: 1100px;
+}
+
+.review-track {
+  display: flex;
+  transition: transform 0.6s ease;
+  width: 200%; /* 2 grup: (3 reviewer + 3 reviewer) */
+}
+
+.review-card {
+  flex: 0 0 33.33%; /* 3 reviewer per layar */
+  padding: 16px;
+  margin: 0 8px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.review-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex: 0 0 64px;
+}
+
+.review-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.stars {
+  color: #f59e0b;
+  font-size: 1rem;
+  margin-bottom: 6px;
+}
+
+.rev-controls {
+  display: flex;
+  gap: 10px;
+}
+
+
+  /* ===========================
+     MEDIA (video + map)
+     =========================== */
+  .media-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .embed{border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(6,20,26,0.06)}
+  .embed iframe, .embed video{width:100%;height:100%;min-height:320px;border:0}
+
+  /* ===========================
+     REGISTER (page-like) — hidden by default
+     =========================== */
+  .page-register{
+    display:none;min-height:80vh;padding:48px 18px;background:linear-gradient(180deg,#f7fff9,#f4fbff);border-radius:12px;margin:36px auto;max-width:var(--max-width);
+    box-shadow:0 30px 80px rgba(7,22,40,0.08)
+  }
+  .page-register .wrap{max-width:980px;margin:0 auto}
+  .form-wrap{background:#fff;border-radius:12px;padding:18px;box-shadow:0 20px 60px rgba(3,12,18,0.06)}
+  form.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  form input, form select, form textarea{padding:12px;border-radius:10px;border:1px solid #e6eef2;font-size:14px}
+  form .full{grid-column:1/-1}
+
+  .table-wrap{overflow:auto;margin-top:14px}
+  table{width:100%;border-collapse:collapse}
+  thead th{background:#f3f9f8;padding:10px;text-align:left}
+  td, th{padding:10px;border-bottom:1px solid #eef6f5}
+
+  /* ===========================
+     FAQ
+     =========================== */
+  #faq{background:linear-gradient(180deg,#eaf7f3,#e8f4ff);border-radius:12px;padding:28px}
+  .faq-list{display:flex;flex-direction:column;gap:10px;max-width:900px;margin:0 auto}
+  .qa{background:linear-gradient(180deg,#fff,#fbfbff);border-radius:12px;padding:14px;border:1px solid #eef6f5;cursor:pointer}
+  .qa h4{color:var(--accent);font-weight:700}
+  .qa p{color:var(--muted);margin-top:8px;display:none}
+
+  /* ===========================
+     Footer
+     =========================== */
+  footer{margin-top:36px;padding:40px 22px;background:linear-gradient(180deg,#053b36,#00695c);color:white;border-radius:12px;max-width:var(--max-width);margin-left:auto;margin-right:auto}
+  .footer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .footer-grid h5{font-weight:800;margin-bottom:8px}
+  .socials{display:flex;gap:12px;margin-top:8px}
+  .socials a{color:white;padding:8px;background:rgba(255,255,255,0.06);border-radius:8px;display:inline-flex;align-items:center;justify-content:center}
+
+  /* ===========================
+     Light responsive
+     =========================== */
+  @media (max-width: 900px){
+    .media-grid{grid-template-columns:1fr}
+    .nav .links{display:none}
+    .frame .slides img{height:280px}
+    .hero{height:62vh}
+    .hero-card{flex-direction:column;gap:12px;text-align:left}
+    .footer-grid{grid-template-columns:1fr 1fr}
+    form.row{grid-template-columns:1fr}
+  }
+  @media (max-width:520px){
+    .hero h1{font-size:24px}
+    .nav{padding:8px}
+    .pulse{animation:none}
+  }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <div class="nav" role="navigation" aria-label="Main navigation">
+    <div class="brand" role="img" aria-label="Logo">
+      <div class="logo">TB</div>
+      <div>
+        <div class="title">Taman Bungkul</div>
+        <div style="font-size:12px;color:#05524a">Surabaya • Ruang Publik</div>
+      </div>
+    </div>
+
+    <div class="links" aria-hidden="false">
+      <a href="#about">Tentang</a>
+      <a href="#spots">Spot</a>
+      <a href="#gallery">Foto</a>
+      <a href="#review">Ulasan</a>
+      <a href="#media">Media</a>
+      <a href="#faq">FAQ</a>
+    </div>
+
+    <div class="actions">
+      <button class="btn secondary" id="open-register">Register</button>
+      <button class="btn pulse" id="scroll-form">Daftar</button>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT (landing) -->
+  <main id="landingContent">
+    <!-- HERO -->
+    <div class="hero" role="region" aria-label="Hero">
+      <video id="heroVideo" autoplay muted loop playsinline poster="https://upload.wikimedia.org/wikipedia/commons/6/6a/Taman_Bungkul_Surabaya.jpg">
+        <source src="TAMAN BUNGKUL SURABAYA _ Cinematic Video.mp4" type="video/mp4">
+        Your browser does not support video.
+      </video>
+
+      <div class="content">
+        <h1>Taman Bungkul Sebuah Ruang Publik Damai, Ramah Keluarga & Pusat Kuliner</h1>
+        <p>Ikon ruang publik di Sibuknya Surabaya. Cocok untuk kopag, olahraga kalcer, ngechill, serta jelajah kuliner lokal.</p>
+        <div class="cta-row">
+          <button class="btn pulse" id="cta-explore">Lihat Foto & Spot</button>
+          <a class="btn secondary" href="#media">Tonton Video</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- small hero card (layer) -->
+    <div style="max-width:var(--max-width);margin: -46px auto 24px;padding:0 18px;">
+      <div class="hero-card" role="note">
+        <div>
+          <h4>why taman bungkul?</h4>
+          <p>Taman Bungkul menyediakan jogging track, playground, WiFi publik, pusat kuliner, dan sering jadi lokasi event komunitas.</p>
+        </div>
+        <div style="text-align:right">
+          <div style="font-weight:800;color:#054d44">Jam Operasional</div>
+          <div style="color:var(--muted);margin-top:6px">Buka setiap hari • 24 jam (beberapa fasilitas terbatas)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <!-- ABOUT -->
+<section id="about" aria-labelledby="aboutTitle" style="background:linear-gradient(180deg,#fff,#f9fbff);padding:60px 20px">
+  <div class="section-title"><h2 id="aboutTitle">Tentang Taman Bungkul</h2></div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:20px;max-width:1000px;margin:0 auto;align-items:center">
+    <!-- teks -->
+    <div style="flex:1;min-width:280px">
+      <p style="margin-bottom:12px;font-size:1rem;color:#334155">
+        <strong>Taman Bungkul</strong> adalah ruang terbuka hijau di pusat Surabaya yang menjadi titik temu warga dan wisatawan. 
+        Dilengkapi fasilitas olahraga, area anak, pusat kuliner, serta sarana pertunjukan seni dan komunitas.
+      </p>
+      <p style="color:#6b7280;margin-bottom:18px">
+        Taman ini mendapatkan penghargaan internasional dan sering dipilih untuk kegiatan komunitas, olahraga pagi, pasar kuliner, dan pertunjukan seni jalanan.
+      </p>
+      <a href="https://id.wikipedia.org/wiki/Taman_Bungkul" target="_blank" class="btn">Selengkapnya</a>
+    </div>
+
+    <!-- foto -->
+    <div style="flex:1;min-width:260px;max-width:360px">
+      <div style="border-radius:12px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,0.08)">
+        <img src="Weekend Seru!Sabtu ini Bernie jalan-jalan santai ke Taman Bungkul..Taman bungkul terletak di Jal.jpg" 
+             alt="Foto Taman Bungkul" style="width:100%;height:auto;display:block">
+      </div>
+    </div>
+  </div>
+</section>
+
+      <!-- SPOTS / BENEFITS -->
+      <section id="spots" aria-labelledby="spotsTitle">
+        <div class="section-title"><h2 id="spotsTitle">Spot & Fasilitas</h2><p>Tempat & kegiatan yang sering dilakukan</p></div>
+        <div class="grid">
+          <div class="card">
+            <div class="icon" style="background:linear-gradient(135deg,var(--accent),var(--accent-2))"><i class="fa-solid fa-tree"></i></div>
+            <h3>Ruang Hijau & Relaksasi</h3>
+            <p>Area pepohonan, gazebo, serta jalur pejalan yang nyaman untuk beristirahat dan olahraga ringan.</p>
+          </div>
+
+          <div class="card">
+            <div class="icon" style="background:linear-gradient(135deg,#ff8a65,#ff7043)"><i class="fa-solid fa-bowl-food"></i></div>
+            <h3>Pusat Kuliner Lokal</h3>
+            <p>Beragam kuliner khas Surabaya dari kaki lima hingga gerai makanan, cocok untuk wisata kuliner keluarga.</p>
+          </div>
+
+          <div class="card">
+            <div class="icon" style="background:linear-gradient(135deg,#4fc3f7,#29b6f6)"><i class="fa-solid fa-children"></i></div>
+            <h3>Area Ramah Keluarga</h3>
+            <p>Playground aman tentram, area duduk keluarga, dan akses yang mudah untuk orang tua dengan anak.</p>
+          </div>
+
+          <div class="card">
+            <div class="icon" style="background:linear-gradient(135deg,#a569ff,#7c4dff)"><i class="fa-solid fa-microphone"></i></div>
+            <h3>Event & Komunitas</h3>
+            <p>Sering menjadi lokasi pasar kreatif, pertunjukan jalanan, yoga komunitas, dan acara budaya lokal.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- GALLERY -->
+      <section id="gallery" aria-labelledby="galleryTitle">
+        <div class="section-title"><h2 id="galleryTitle">Galeri Foto</h2><p>Potret Taman Bungkul — klik untuk memperbesar</p></div>
+
+        <div class="gallery">
+          <div class="frame" aria-hidden="false">
+            <div class="slides" id="gallerySlides" style="width:300%">
+              <img src="Taman-Bungkul-di-Malam-Hari.-Foto-Gmap-J.-Ansori.jpg" alt="Taman Bungkul 1" tabindex="0">
+              <img src="1708306bungkul-2780x390.jpg" alt="Area Kuliner" tabindex="0">
+              <img src="647357331.jpg" alt="Playground" tabindex="0">
+            </div>
+          </div>
+
+          <div class="caption" id="galleryCaption">Suasana pagi komunitas olahraga dan penjual kuliner.</div>
+
+          <div class="nav-dots" id="galleryDots" role="tablist" aria-label="Gallery controls"></div>
+        </div>
+
+        <!-- Lightbox -->
+        <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+          <img id="lightboxImg" alt="Expanded photo">
+        </div>
+      </section>
+
+      <section id="review" aria-labelledby="reviewTitle">
+  <div class="section-title">
+    <h2 id="reviewTitle">Ulasan Pengunjung</h2>
+    <p>Testimoni Real Langsung Dari Pengunjung</p>
+  </div>
+
+  <div class="reviews">
+    <div class="review-window">
+      <div class="review-track" id="reviewTrack">
+        <!-- 6 review-card -->
+        <div class="review-card">
+          <div class="review-avatar"><img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Rina"></div>
+          <div class="review-body">
+            <div class="stars">★★★★★</div>
+            <h4>Rina — Pengunjung</h4>
+            <p>Tempatnya nyaman untuk olahraga pagi. Banyak kuliner enak.</p>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-avatar"><img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Budi"></div>
+          <div class="review-body">
+            <div class="stars">★★★★☆</div>
+            <h4>Budi — Warga Surabaya</h4>
+            <p>Acara komunitas sering diadakan di sini. Akses mudah dan aman.</p>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-avatar"><img src="https://randomuser.me/api/portraits/women/12.jpg" alt="Siti"></div>
+          <div class="review-body">
+            <div class="stars">★★★★★</div>
+            <h4>Siti — Ibu Rumah Tangga</h4>
+            <p>Sangat ramah keluarga, banyak tempat duduk dan aman sore hari.</p>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-avatar"><img src="https://randomuser.me/api/portraits/men/44.jpg" alt="Andi"></div>
+          <div class="review-body">
+            <div class="stars">★★★★★</div>
+            <h4>Andi — Mahasiswa</h4>
+            <p>Tempat favorit buat nongkrong sambil belajar bareng teman-teman.</p>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-avatar"><img src="https://randomuser.me/api/portraits/women/30.jpg" alt="Dewi"></div>
+          <div class="review-body">
+            <div class="stars">★★★★☆</div>
+            <h4>Dewi — Wisatawan</h4>
+            <p>Bersih dan tertata, cocok untuk wisata keluarga dari luar kota.</p>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-avatar"><img src="https://randomuser.me/api/portraits/men/12.jpg" alt="Rahmat"></div>
+          <div class="review-body">
+            <div class="stars">★★★★★</div>
+            <h4>Rahmat — Freelancer</h4>
+            <p>Wifi publik cukup bagus, sering kerja remote dari sini.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn secondary" id="revPrev"><i class="fa-solid fa-chevron-left"></i></button>
+      <button class="btn" id="revNext"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+  </div>
+</section>
+
+      <!-- MEDIA (video + maps) -->
+      <section id="media" aria-labelledby="mediaTitle">
+        <div class="section-title"><h2 id="mediaTitle">Video & Lokasi</h2><p>Some View & Google Maps</p></div>
+        <div class="media-grid">
+          <div class="embed">
+            <!-- youtube embed -->
+            <iframe src="https://www.youtube.com/embed/pfyDOQNoh1M" title="YouTube video" allowfullscreen></iframe>
+          </div>
+
+          <div class="embed">
+            <!-- google maps embed -->
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3955.423142546349!2d112.739!3d-7.289!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd7f9c7f7b23e59%3A0xdee1f1c6e45f2a75!2sTaman%20Bungkul!5e0!3m2!1sid!2sid!4v1700000000000" allowfullscreen></iframe>
+          </div>
+        </div>
+      </section>
+
+      <!-- small CTA to Register (scroll to register section or open register page) -->
+      <section aria-label="quick-cta">
+        <div style="display:flex;gap:12px;justify-content:center">
+          <button class="btn" id="openRegisterPage">Buka Halaman Register</button>
+          <button class="btn secondary" id="scrollToForm">Isi Form Cepat</button>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" aria-labelledby="faqTitle">
+        <div class="section-title"><h2 id="faqTitle">FAQ</h2><p>Pertanyaan yang sering diajukan</p></div>
+        <div class="faq-list">
+          <div class="qa"><h4>Apakah ada biaya masuk?</h4><p>Menurut Petugas disana Untuk Masuk umum gratis. Namun waktu ada event mungkin berbayar.</p></div>
+          <div class="qa"><h4>Jam buka kapan aja?</h4><p>Area umum 24 jam, Wifi Gratis, Kuliner Lengkap, Starling asik, namun fasilitas tertentu punya jam operasional sendiri.</p></div>
+          <div class="qa"><h4>apakah lokasi Aman untuk anak-anak?</h4><p>Playground aman mulai dari Skate place sampai Play area, tapi orang tua tetap mengawasi lo ya.</p></div>
+          <div class="qa"><h4>Bagaimana akses parkir aman ga?</h4><p>Tersedia area parkir sekitar taman; saat event, parkir bisa penuh awas polisi cepek waspada bayar 3 ribu.</p></div>
+        </div>
+      </section>
+
+    </div> <!-- container end -->
+  </main>
+
+  <!-- REGISTER PAGE (separate page-like section) -->
+  <section class="page-register" id="registerPage" aria-labelledby="registerTitle">
+    <div class="wrap">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h2 id="registerTitle">Formulir Pendaftaran Kunjungan</h2>
+        <div><button class="btn secondary" id="backToLanding">Back to Home</button></div>
+      </div>
+
+      <div class="form-wrap">
+        <form id="visitorForm" class="row" autocomplete="off">
+          <input type="text" id="fullname" placeholder="Nama Lengkap" required>
+          <input type="email" id="regEmail" placeholder="Email (aktif)" required>
+          <input type="tel" id="phone" placeholder="Nomor HP / WhatsApp" required>
+          <select id="purpose" class="full" required>
+            <option value="">Pilih tujuan kunjungan</option>
+            <option>Olahraga / Jogging</option>
+            <option>Family / Rekreasi</option>
+            <option>Kuliner</option>
+            <option>Event / Komunitas</option>
+          </select>
+          <textarea id="note" class="full" rows="3" placeholder="Catatan / pesan (opsional)"></textarea>
+
+          <div style="display:flex;gap:10px;align-items:center" class="full">
+            <button class="btn" type="submit">Simpan & Daftar</button>
+            <button type="button" class="btn secondary" id="clearStorage">Hapus Semua Data</button>
+            <button type="button" class="btn secondary" id="exportCsv">Export CSV</button>
+          </div>
+        </form>
+
+        <div class="table-wrap" aria-live="polite">
+          <table id="visitorTable">
+            <thead>
+              <tr><th>Nama</th><th>Email</th><th>HP</th><th>Tujuan</th><th>Catatan</th></tr>
+            </thead>
+            <tbody id="visitorBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer role="contentinfo">
+    <div class="footer-grid">
+      <div>
+        <h5>Taman Bungkul</h5>
+        <p style="opacity:.94">Ruang publik hijau di jantung Surabaya cocok untuk spot keluarga, kuliner, dan event komunitas.</p>
+        <div class="socials" style="margin-top:12px">
+          <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://twitter.com" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+
+      <div>
+        <h5>Quick Links</h5>
+        <p style="opacity:.88">
+          <a href="#about" style="color:white;text-decoration:none">Tentang</a><br>
+          <a href="#gallery" style="color:white;text-decoration:none">Galeri</a><br>
+          <a href="#media" style="color:white;text-decoration:none">Video & Map</a>
+        </p>
+      </div>
+
+      <div>
+        <h5>Contact</h5>
+        <p style="opacity:.9">info@surabaya.go.id<br/>Telp: (031) 123456</p>
+      </div>
+
+      <div>
+        <h5>Subscribe</h5>
+        <p style="opacity:.9">Dapatkan update event & news</p>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <input id="subEmail" placeholder="Email Anda" style="padding:10px;border-radius:10px;border:none;width:100%">
+          <button class="btn" id="subBtn">Kirim</button>
+        </div>
+        <div style="margin-top:12px">
+          <button class="btn secondary" id="open-register-footer">Register Sekarang</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:18px;text-align:center;opacity:.9">© 2025 Taman Bungkul Surabaya - All rights reserved. Arya Rangga & M solihudin Rizky.</div>
+  </footer>
+
+  <!-- ===========================
+       SCRIPTS
+       =========================== -->
+  <script>
+  /* ---------------------------
+     Helper selectors
+     --------------------------- */
+  const $ = (q) => document.querySelector(q);
+  const $$ = (q) => Array.from(document.querySelectorAll(q));
+
+  /* ---------------------------
+     Navigation & page switching
+     --------------------------- */
+  const landing = $('#landingContent');
+  const registerPage = $('#registerPage');
+  const openRegisterBtns = [ $('#open-register'), $('#open-register-footer'), $('#openRegisterPage') ].filter(Boolean);
+  const backToLandingBtn = $('#backToLanding');
+  const scrollFormBtn = $('#scroll-form');
+  const scrollToFormBtn = $('#scrollToForm');
+  // Show register page function
+  function showRegisterPage(){
+    // hide landing, show register page
+    landing.style.display = 'none';
+    registerPage.style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    // save last page
+    sessionStorage.setItem('tb_last_page','register');
+  }
+  function showLanding(){
+    registerPage.style.display = 'none';
+    landing.style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    sessionStorage.setItem('tb_last_page','landing');
+  }
+  openRegisterBtns.forEach(btn => btn.addEventListener('click', showRegisterPage));
+  if(backToLandingBtn) backToLandingBtn.addEventListener('click', showLanding);
+  if(scrollFormBtn) scrollFormBtn.addEventListener('click', ()=>{ showRegisterPage(); setTimeout(()=> document.getElementById('fullname').focus(),400); });
+  if(scrollToFormBtn) scrollToFormBtn.addEventListener('click', ()=>{ showRegisterPage(); setTimeout(()=> document.getElementById('fullname').focus(),400); });
+
+  // restore last visited (but do not auto jump; just open register if previously there)
+  window.addEventListener('load', ()=>{
+    const last = sessionStorage.getItem('tb_last_page');
+    if(last === 'register') showRegisterPage();
+  });
+
+  /* ---------------------------
+     Hero CTA
+     --------------------------- */
+  $('#cta-explore').addEventListener('click', ()=> {
+    document.querySelector('#gallery').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  /* ---------------------------
+     Gallery manual slider + lightbox
+     --------------------------- */
+  (function gallery(){
+    const slides = $('#gallerySlides');
+    const imgs = slides.querySelectorAll('img');
+    const dotsWrap = $('#galleryDots');
+    const caption = $('#galleryCaption');
+    const captions = [
+      "Suasana pagi komunitas olahraga dan penjual kuliner.",
+      "Area kuliner dan penjajanan khas Surabaya banyak pilihan.",
+      "Playground & area keluarga, aman dan bersih."
+    ];
+    let idx = 0;
+    // create dots
+    imgs.forEach((_,i)=>{
+      const b = document.createElement('button');
+      b.setAttribute('aria-label','Gambar '+(i+1));
+      if(i === 0) b.classList.add('active');
+      b.addEventListener('click', ()=> { idx = i; update(); });
+      dotsWrap.appendChild(b);
+      // click on image to open lightbox
+      imgs[i].addEventListener('click', ()=> openLightbox(imgs[i].src, imgs[i].alt || captions[i] || 'Photo'));
+      imgs[i].addEventListener('keydown', (e)=> { if(e.key === 'Enter') openLightbox(imgs[i].src, imgs[i].alt); });
+    });
+    const dotBtns = dotsWrap.querySelectorAll('button');
+    function update(){
+      slides.style.transform = `translateX(-${idx * 100}%)`;
+      dotBtns.forEach((b,i)=> b.classList.toggle('active', i===idx));
+      caption.innerText = captions[idx] || '';
+      // store last gallery idx
+      sessionStorage.setItem('tb_gallery_idx', String(idx));
+    }
+    // restore index
+    const saved = sessionStorage.getItem('tb_gallery_idx');
+    if(saved) { idx = parseInt(saved,10) || 0; update(); } else update();
+
+    // lightbox functions
+    const lightbox = $('#lightbox');
+    const lightboxImg = $('#lightboxImg');
+    function openLightbox(src, alt){
+      lightboxImg.src = src;
+      lightboxImg.alt = alt || 'Photo';
+      lightbox.style.display = 'flex';
+      lightbox.setAttribute('aria-hidden','false');
+    }
+    function closeLightbox(){
+      lightbox.style.display = 'none';
+      lightbox.setAttribute('aria-hidden','true');
+      lightboxImg.src = '';
+    }
+    lightbox.addEventListener('click', (e)=>{
+      if(e.target === lightbox || e.target === lightboxImg) closeLightbox();
+    });
+    window.addEventListener('keydown', (e)=> { if(e.key === 'Escape') closeLightbox(); });
+
+  })();
+
+  /* ---------------------------
+   Reviews auto slider infinite loop
+   --------------------------- */
+
+(function reviews(){
+  const track = document.getElementById('reviewTrack');
+  const prev = document.getElementById('revPrev');
+  const next = document.getElementById('revNext');
+  let idx = 0; // 0 = reviewer 1-3, 1 = reviewer 4-6
+
+  function show(i){
+    track.style.transform = `translateX(-${i * 100}%)`;
+  }
+
+  prev.addEventListener('click', ()=> {
+    idx = (idx - 1 + 2) % 2;
+    show(idx);
+  });
+
+  next.addEventListener('click', ()=> {
+    idx = (idx + 1) % 2;
+    show(idx);
+  });
+
+  show(idx);
+})();
+
+  /* ---------------------------
+     FAQ toggle (one open at a time)
+     --------------------------- */
+  $$('.qa').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      const p = el.querySelector('p');
+      if(!p) return;
+      const isShown = p.style.display === 'block';
+      // close others
+      $$('.qa p').forEach(pp => pp.style.display = 'none');
+      p.style.display = isShown ? 'none' : 'block';
+    });
+  });
+
+  /* ---------------------------
+     REGISTER form storage & table (localStorage)
+     - key: tb_visitors_v1
+     - includes export CSV & clear
+     --------------------------- */
+  const VIS_KEY = 'tb_visitors_v1';
+  function loadVisitors(){
+    const raw = localStorage.getItem(VIS_KEY);
+    return raw ? JSON.parse(raw) : [];
+  }
+  function saveVisitors(arr){ localStorage.setItem(VIS_KEY, JSON.stringify(arr)); }
+
+  function renderVisitors(){
+    const tbody = document.getElementById('visitorBody');
+    tbody.innerHTML = '';
+    const arr = loadVisitors();
+    arr.forEach(item=>{
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${escapeHtml(item.name)}</td>
+                      <td>${escapeHtml(item.email)}</td>
+                      <td>${escapeHtml(item.phone)}</td>
+                      <td>${escapeHtml(item.purpose)}</td>
+                      <td>${escapeHtml(item.note||'')}</td>`;
+      tbody.appendChild(tr);
+    });
+    // also render into visitorTable in same page if exists
+    const altBody = document.getElementById('visitorBody');
+    if(altBody){ /* already rendered above */ }
+    // if main landing had smaller table (none here), can sync as needed
+  }
+  function escapeHtml(s){ return String(s||'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'); }
+
+  // form submit in register page
+  document.getElementById('visitorForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('fullname').value.trim();
+    const email = document.getElementById('regEmail').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const purpose = document.getElementById('purpose').value;
+    const note = document.getElementById('note').value.trim();
+    if(!name || !email || !phone || !purpose){
+      alert('Mohon lengkapi semua kolom yang diperlukan.');
+      return;
+    }
+    // basic email validation
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      alert('Format email tidak valid.');
+      return;
+    }
+    const arr = loadVisitors();
+    arr.push({name, email, phone, purpose, note, ts: Date.now()});
+    saveVisitors(arr);
+    renderVisitors();
+    this.reset();
+    alert('Terima kasih — data tersimpan di browser Anda.');
+  });
+
+  // clear storage
+  $('#clearStorage').addEventListener('click', ()=>{
+    if(confirm('Hapus semua data pengunjung yang tersimpan di browser?')){
+      localStorage.removeItem(VIS_KEY);
+      renderVisitors();
+    }
+  });
+
+  // export CSV
+  $('#exportCsv').addEventListener('click', ()=>{
+    const arr = loadVisitors();
+    if(!arr.length){ alert('Tidak ada data untuk diekspor.'); return; }
+    const rows = [['Nama','Email','HP','Tujuan','Catatan','Timestamp']];
+    arr.forEach(r => rows.push([r.name, r.email, r.phone, r.purpose, r.note || '', new Date(r.ts).toISOString()]));
+    const csv = rows.map(r => r.map(cell => `"${String(cell).replace(/"/g,'""')}"`).join(',')).join('\r\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'tb_visitors.csv'; document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+  });
+
+  // initial render
+  renderVisitors();
+
+  /* ---------------------------
+     Subscribe (footer)
+     --------------------------- */
+  $('#subBtn').addEventListener('click', ()=>{
+    const v = $('#subEmail').value.trim();
+    if(!v || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){ alert('Masukkan email valid.'); return; }
+    const list = JSON.parse(localStorage.getItem('tb_subs_v1') || '[]');
+    if(list.includes(v)){ alert('Email sudah terdaftar.'); return; }
+    list.push(v); localStorage.setItem('tb_subs_v1', JSON.stringify(list));
+    $('#subEmail').value = ''; alert('Terima kasih, email Anda disimpan.');
+  });
+
+  /* ---------------------------
+     Accessibility/support: hero video fallback
+     --------------------------- */
+  document.getElementById('heroVideo').addEventListener('error', function(){
+    this.style.display = 'none';
+    // optionally replace with background-image fallback
+  });
+
+  /* ---------------------------
+     Save last hovered section to session (so reopen can remember)
+     --------------------------- */
+  ['about','spots','gallery','review','media','faq'].forEach(id=>{
+    const el = document.getElementById(id);
+    if(!el) return;
+    el.addEventListener('mouseenter', ()=> sessionStorage.setItem('tb_last', id));
+  });
+
+  /* ---------------------------
+     IntersectionObserver for fade-in on scroll (simple)
+     --------------------------- */
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting) en.target.classList.add('inview');
+    });
+  }, { threshold: 0.12 });
+  // apply to sections and cards
+  $$('section, .card, .frame, .review-card, .hero-card').forEach(el => { el.classList.add('willfade'); io.observe(el); });
+
+  // style hook for .inview
+  const style = document.createElement('style');
+  style.innerHTML = `
+    .willfade{opacity:0;transform:translateY(12px);transition:opacity .6s ease, transform .6s ease}
+    .inview{opacity:1;transform:translateY(0)}
+  `;
+  document.head.appendChild(style);
+
+  /* ---------------------------
+     Save last section visited (session) for UX
+     --------------------------- */
+  window.addEventListener('load', ()=>{
+    const last = sessionStorage.getItem('tb_last');
+    if(last && document.getElementById(last)){
+      // we do not auto-scroll; but could if desired:
+      // document.getElementById(last).scrollIntoView({behavior:'smooth'});
+    }
+  });
+
+  /* ---------------------------
+     Small utility: ensure register buttons in footer behave same
+     --------------------------- */
+  $('#open-register-footer').addEventListener('click', showRegisterPage);
+
+  /* ---------------------------
+     Extra: keyboard navigation for review (left/right)
+     --------------------------- */
+  window.addEventListener('keydown', (e)=>{
+    if(['ArrowLeft','ArrowRight'].includes(e.key)){
+      const prevBtn = $('#revPrev'), nextBtn = $('#revNext');
+      if(e.key === 'ArrowLeft' && prevBtn) prevBtn.click();
+      if(e.key === 'ArrowRight' && nextBtn) nextBtn.click();
+    }
+  });
+
+  /* ---------------------------
+     Prevent empty anchors default scroll if any
+     --------------------------- */
+  document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click', e=>e.preventDefault()));
+
+  </script>
+
+</body>
+</html>
